@@ -1,0 +1,11 @@
+body {
+    --culoare-background: #F1D9DF;
+    --culoare-text: #493A45;
+    --culoare-border: #F2E1DA;
+    --culoare-highlight: #ECDAF2;
+    --culoare-secundara: #F2DAEF;
+    --culoare-card: #F2DCDA;
+
+    background-color: var(--culoare-background);
+    color: var(--culoare-text);
+}
