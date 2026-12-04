@@ -1,0 +1,143 @@
+html {
+    font-size: 14px;
+}
+body {
+    --culoare-background: #F1D9DF;
+    --culoare-text: #493A45;
+    --culoare-border: #F2E1DA;
+    --culoare-highlight: #ECDAF2;
+    --culoare-secundara: #F2DAEF;
+    --culoare-card: #F2DCDA;
+
+    background-color: var(--culoare-background);
+  
+    color: var(--culoare-text);
+} 
+body {
+    font-size: 1rem;
+    transition: font-size 0.3s ease;
+}
+
+h1 {
+    font-size: 2rem;
+    transition: font-size 0.3s ease;
+}
+
+h2 {
+    font-size: 1.6rem;
+    transition: font-size 0.3s ease;
+}
+
+h3 {
+    font-size: 1.3rem;
+    transition: font-size 0.3s ease;
+}
+
+p,
+li,
+a,
+td,
+th {
+    font-size: 1rem;
+    transition: font-size 0.3s ease;
+} 
+
+
+main {
+    display: grid;
+    grid-template-areas:
+        "zona1 zona1 zona1"
+        "zona2 zona2 zona8"
+        "zona3 zona6 zona8"
+        "zona5 zona6 zona8"
+        "zona5 zona4 zona7";
+
+    gap: 20px;
+}
+#binevenit {
+    grid-area: zona1;
+}
+
+:-ms-input-placeholder {
+    grid-area: zona 2;
+}
+
+#calendar {
+    grid-area: zona3;
+}
+
+#anunturi {
+    grid-area: zona4;
+}
+
+#utilizatori {
+    grid-area: zona5;
+}
+
+#date-utilizator {
+    grid-area: zona6;
+}
+
+#server {
+    grid-area: zona7;
+}
+
+#continut {
+    grid-area: zona8;
+}
+@media screen and (max-width: 1024px) {
+    main {
+        grid-template-areas:
+            "zona1 zona1"
+            "zona3 zona8"
+            "zona6 zona8"
+            "zona5 zona4"
+            "zona7 zona7";
+
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media screen and (max-width: 600px) {
+    main {
+        grid-template-areas:
+            "zona1"
+            "zona3"
+            "zona4"
+            "zona5"
+            "zona6"
+            "zona7"
+            "zona8";
+
+        grid-template-columns: 1fr;
+    }
+}
+
+main > * {
+    min-width: 0;
+    max-width: 100%;
+}
+img,
+iframe {
+    max-width: 100%;
+} 
+ /* Ecrane medii */
+@media screen and (min-width: 601px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+/* Ecrane mari */
+@media screen and (min-width: 1025px) {
+    html {
+        font-size: 16px;
+    }
+}
+/* Dezactivarea animatiilor pe ecrane mici */
+@media screen and (max-width: 600px) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
