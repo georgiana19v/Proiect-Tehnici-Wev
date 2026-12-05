@@ -1,6 +1,12 @@
 html {
     font-size: 14px;
 }
+/*Task font google API*/
+*{
+    font-family: 'Luxurious Roman', serif;
+      font-weight: 400;
+         font-style: normal;
+}
 body {
     --culoare-background: #F1D9DF;
     --culoare-text: #493A45;
@@ -393,4 +399,25 @@ table caption {
 
 #link-top:hover span {
     transform: scale(1.4);
+}
+/*task icon animat*/
+.icon-animat {
+    display: inline-block;
+    color: #E58AA7;
+    font-size: 30px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
