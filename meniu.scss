@@ -1,0 +1,282 @@
+
+$spatiere-meniu: 10px;
+$padding-meniu: 12px 18px;
+$tranzitie-meniu: 0.3s ease;
+
+// Stil comun pentru linkurile meniului
+%stil-link-comun {
+    display: block;
+    color: var(--culoare-text);
+    text-decoration: none;
+    transition: background-color $tranzitie-meniu;
+}
+
+// MENIUL PRINCIPAL
+.meniu {
+    background-color: var(--culoare-background);
+    border-bottom: 2px solid var(--culoare-border);
+
+    // Checkbox-ul și butonul hamburger sunt ascunse inițial
+    .meniu-toggle {
+        display: none;
+    }
+
+    .buton-hamburger {
+        display: none;
+        cursor: pointer;
+        color: var(--culoare-text);
+        font-size: 1.8rem;
+        padding: 10px 15px;
+    }
+
+    // Eliminarea stilurilor implicite ale listelor
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    // MENIUL PRINCIPAL
+    .meniu-principal {
+        display: flex;
+        justify-content: center;
+        gap: $spatiere-meniu;
+
+        > li {
+            position: relative;
+
+            // Linkurile principale
+            > a {
+                @extend %stil-link-comun;
+
+                position: relative;
+                isolation: isolate;
+                overflow: hidden;
+                padding: $padding-meniu;
+                font-weight: bold;
+
+                // Animația dreptunghiului la hover
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background-color: var(--culoare-highlight);
+                    opacity: 0.7;
+                    transform: scale(0);
+                    transform-origin: center;
+                    transition: transform 0.3s ease;
+                    z-index: -1;
+                }
+
+                &:hover::before {
+                    transform: scale(1);
+                }
+
+                i {
+                    margin-right: 7px;
+                }
+            }
+
+            // SUBMENIUL
+            .submeniu {
+                display: block;
+                position: absolute;
+                top: 100%;
+                margin-top: 0;
+                left: 0;
+                min-width: 200px;
+                background-color: var(--culoare-background);
+                border: 1px solid var(--culoare-border);
+                z-index: 100;
+
+                // Animația scale pentru desktop
+                transform: scale(0);
+                transform-origin: top left;
+                transition: transform 0.3s ease;
+
+                li {
+                    a {
+                        @extend %stil-link-comun;
+                        padding: 10px 15px;
+
+                        // Efect la hover pe linkurile submeniului
+                        &:hover {
+                            background-color: var(--culoare-highlight);
+                            color: var(--culoare-text);
+                            text-shadow:
+                                0 0 2px var(--culoare-text),
+                                0 0 4px var(--culoare-secundara),
+                                1px 1px 2px var(--culoare-text);
+                        }
+                    }
+                }
+            }
+
+            // Deschiderea submeniului pe desktop
+            &:hover > .submeniu {
+                transform: scale(1);
+            }
+        }
+    }
+}
+.meniu .submeniu-toggle,
+.meniu .buton-submeniu {
+    display: none;
+}
+
+
+// ECRAN MEDIU: 601px - 1024px
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .meniu .meniu-principal > li > a {
+        text-align: center;
+
+        // Ascundem textele, păstrăm pictogramele
+        span {
+            display: none;
+        }
+
+        i {
+            font-size: 24px;
+            margin-right: 0;
+        }
+    }
+}
+
+// POLIGOANELE SĂGEȚII (DE VERIFICAT!!!)
+$sageata-start:  polygon(0 0, 0 0, 0 50%, 0 50%, 0 100%, 0 100%);
+$sageata-mijloc: polygon(0 0, 45% 0, 65% 50%, 65% 50%, 45% 100%, 0 100%);
+$sageata-final:  polygon(0 0, 80% 0, 100% 50%, 100% 50%, 80% 100%, 0 100%);
+
+// ECRAN MIC
+@media (max-width: 600px) {
+
+    .meniu .meniu-toggle {
+        display: none;
+    }
+
+    .meniu .buton-hamburger {
+        display: block;
+        position: relative;
+        z-index: 2000;
+        cursor: pointer;
+        font-size: 28px;
+    }
+
+    // MENIUL - STAREA INIȚIALĂ (ascuns)
+    .meniu .meniu-principal {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100vw;
+        height: auto;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 20px 20vw;
+
+        background-color: var(--culoare-background);
+        border: none;
+        z-index: 1500;
+
+        clip-path: $sageata-start;
+        visibility: hidden;
+        pointer-events: none;
+
+        > li {
+            opacity: 0;
+        }
+    }
+
+    // MENIUL DESCHIS
+    .meniu .meniu-toggle:checked ~ .meniu-principal {
+        visibility: visible;
+        pointer-events: auto;
+        animation: deschidere-sageata 1s ease-in-out forwards;
+
+        > li {
+            animation: aparitie-optiuni 1s ease-in-out forwards;
+        }
+    }
+
+    // OPȚIUNILE PRINCIPALE
+    .meniu .meniu-principal > li {
+        position: relative;
+        text-align: center;
+    }
+
+    .meniu .meniu-principal > li > a {
+        text-align: center;
+        padding: 10px 15px;
+
+        i {
+            font-size: 24px;
+            margin-right: 0;
+        }
+    }
+
+    // pe mobil: linkul Acasă ascuns, apare butonul-căsuță
+    .meniu .meniu-principal > li > .link-desktop {
+        display: none;
+    }
+
+    .meniu .buton-submeniu {
+        display: block;
+        cursor: pointer;
+        padding: 10px 15px;
+        color: var(--culoare-text);
+
+        i {
+            font-size: 24px;
+        }
+    }
+
+    .meniu .submeniu-toggle {
+        display: none;
+    }
+
+    // SUBMENIURI - ascunse implicit
+    .meniu .meniu-principal > li > .submeniu {
+        display: none;
+        position: static;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        border: none;
+        transform: none;
+        text-align: center;
+    }
+
+    // la click pe căsuță se deschide submeniul (animat)
+        .meniu .meniu-principal > li:has(.submeniu-toggle:checked) > .submeniu {
+        display: block !important;
+        animation: deschidere-submeniu 0.4s ease-out forwards;
+    }
+
+
+    .meniu .meniu-principal > li > .submeniu a {
+        padding: 8px 20px;
+    }
+}
+// ANIMAȚII
+@keyframes deschidere-sageata {
+    0%   { clip-path: $sageata-start; }
+    50%  { clip-path: $sageata-mijloc; }
+    100% { clip-path: $sageata-final; }
+}
+
+@keyframes aparitie-optiuni {
+    0%, 50% { opacity: 0; }
+    100%    { opacity: 1; }
+}
+
+@keyframes deschidere-submeniu {
+    0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    100% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
