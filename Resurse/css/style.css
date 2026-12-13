@@ -1,0 +1,423 @@
+html {
+    font-size: 14px;
+}
+/*Task font google API*/
+*{
+    font-family: 'Luxurious Roman', serif;
+      font-weight: 400;
+         font-style: normal;
+}
+body {
+    --culoare-background: #F1D9DF;
+    --culoare-text: #493A45;
+    --culoare-border: #F2E1DA;
+    --culoare-highlight: #ECDAF2;
+    --culoare-secundara: #F2DAEF;
+    --culoare-card: #F2DCDA;
+
+    /* Variabile pentru spatiere */
+    --spatiere-laterala: 40px;
+    --padding-zone: 20px;
+    --gap-grid: 20px;
+
+    background-color: var(--culoare-background);
+    color: var(--culoare-text);
+    margin: 0;
+    padding-left: var(--spatiere-laterala);
+    padding-right: var(--spatiere-laterala);
+}
+body {
+    font-size: 1rem;
+    transition: font-size 0.3s ease;
+}
+
+h1 {
+    font-size: 2rem;
+    transition: font-size 0.3s ease;
+}
+
+h2 {
+    font-size: 1.6rem;
+    transition: font-size 0.3s ease;
+}
+
+h3 {
+    font-size: 1.3rem;
+    transition: font-size 0.3s ease;
+}
+
+p,
+li,
+a,
+td,
+th {
+    font-size: 1rem;
+    transition: font-size 0.3s ease;
+} 
+
+
+main {
+    display: grid;
+    grid-template-areas:
+        "zona1 zona1 zona1"
+        "zona2 zona2 zona8"
+        "zona3 zona6 zona8"
+        "zona5 zona6 zona8"
+        "zona5 zona4 zona7";
+
+   gap: var(--gap-grid); 
+}
+#binevenit {
+    grid-area: zona1;
+}
+
+#calendar {
+    grid-area: zona3;
+}
+
+#anunturi {
+    grid-area: zona4;
+}
+
+#utilizatori {
+    grid-area: zona5;
+}
+
+#date-utilizator {
+    grid-area: zona6;
+}
+
+#server {
+    grid-area: zona7;
+}
+
+#continut {
+    grid-area: zona8;
+}
+/* Header si footer */
+header,
+footer {
+    background-color: var(--culoare-secundara);
+    border: 1px solid var(--culoare-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(73, 58, 69, 0.12);
+}
+
+/* Stil comun pentru toate zonele Grid */
+main > * {
+    padding: var(--padding-zone);
+    border: 1px solid var(--culoare-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(73, 58, 69, 0.12);
+}
+
+/* Fundaluri diferite pentru zone */
+#binevenit {
+    background-color: var(--culoare-highlight);
+}
+
+#calendar {
+    background-color: var(--culoare-card);
+}
+
+#anunturi {
+    background-color: var(--culoare-secundara);
+}
+
+#utilizatori {
+    background-color: var(--culoare-card);
+}
+
+#date-utilizator {
+    background-color: var(--culoare-highlight);
+}
+
+#server {
+    background-color: var(--culoare-secundara);
+}
+
+#continut {
+    background-color: var(--culoare-card);
+}
+
+@media screen and (max-width: 1024px) {
+     body {
+        --spatiere-laterala: 24px;
+        --padding-zone: 16px;
+        --gap-grid: 15px;
+    }
+    main {
+        grid-template-areas:
+            "zona1 zona1"
+            "zona3 zona8"
+            "zona6 zona8"
+            "zona5 zona4"
+            "zona7 zona7";
+
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media screen and (max-width: 600px) {
+    body {
+    --spatiere-laterala: 10px;
+    --padding-zone: 12px;
+    --gap-grid: 10px;
+}
+    main {
+        grid-template-areas:
+            "zona1"
+            "zona3"
+            "zona4"
+            "zona5"
+            "zona6"
+            "zona7"
+            "zona8";
+
+        grid-template-columns: 1fr;
+    }
+}
+
+main > * {
+    min-width: 0;
+    max-width: 100%;
+}
+img,
+iframe {
+    max-width: 100%;
+} 
+ /* Ecrane medii */
+@media screen and (min-width: 601px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+/* Ecrane mari */
+@media screen and (min-width: 1025px) {
+    html {
+        font-size: 16px;
+    }
+}
+/* Dezactivarea animatiilor pe ecrane mici 
+@media screen and (max-width: 600px) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}*/
+/* Imagini */
+img {
+    width: 90%;
+    max-width: 600px;
+    min-width: 180px;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Videoclipuri */
+iframe {
+    width: 90%;
+    max-width: 560px;
+    min-width: 200px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+}
+
+td,
+th {
+    overflow-wrap: break-word;
+}
+
+/* Taburi pentru videoclipuri TASK 3 */
+.video-container {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.video-taburi {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.video-taburi a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    background-color: var(--culoare-secundara);
+    color: var(--culoare-text);
+    border: 2px solid var(--culoare-border);
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.video-taburi a:hover,
+.video-taburi a:focus {
+    background-color: var(--culoare-highlight);
+    outline: 2px solid var(--culoare-text);
+}
+
+#video iframe {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 3px solid var(--culoare-text);
+    border-radius: 5px;
+}
+
+
+/* Container tabel  TASK 4*/
+.tabel-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabel */
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-top: 1px solid var(--culoare-border);
+    border-left: 1px solid var(--culoare-border);
+}
+
+/* Celule */
+th,
+td {
+    padding: 10px;
+    text-align: center;
+    border-right: 1px solid var(--culoare-border);
+    border-bottom: 1px solid var(--culoare-border);
+}
+
+/* Bordere verticale alternate */
+th:nth-child(odd),
+td:nth-child(odd) {
+    border-right-color: var(--culoare-secundara);
+}
+
+th:nth-child(even),
+td:nth-child(even) {
+    border-right-color: var(--culoare-highlight);
+}
+
+/* Separarea thead de tbody */
+thead tr:last-child th {
+    border-bottom: 3px solid var(--culoare-text);
+}
+
+/* Separarea tbody de tfoot */
+tbody tr:last-child td {
+    border-bottom: 3px solid var(--culoare-text);
+}
+
+/* Efect hover pe randuri */
+tbody tr {
+    transition: box-shadow 0.5s ease;
+}
+
+tbody tr:hover {
+    box-shadow: inset 0 0 0 3px var(--culoare-highlight);
+}
+
+/* Caption sub tabel */
+table caption {
+    caption-side: bottom;
+    padding: 10px;
+    font-weight: bold;
+}
+
+/* Link inapoi sus  TASK 5*/
+#link-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    display: block;
+    width: 50px;
+    height: 50px;
+
+    background-color: var(--culoare-secundara);
+    border: 2px solid var(--culoare-text);
+    border-radius: 50% 50% 0 0;
+
+    box-shadow: inset 0 0 10px var(--culoare-highlight),
+                0 2px 6px rgba(73, 58, 69, 0.2);
+
+    opacity: 0.6;
+
+    text-decoration: none;
+    transition: background-color 0.5s ease,
+                opacity 0.5s ease;
+}
+
+/* Sageata */
+#link-top span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--culoare-text);
+    font-size: 28px;
+
+    transition: transform 0.5s ease;
+}
+
+/* Efect la hover */
+#link-top:hover {
+    background-color: var(--culoare-highlight);
+    opacity: 1;
+}
+
+#link-top:hover span {
+    transform: scale(1.4);
+}
+/*task icon animat*/
+.icon-animat {
+    display: inline-block;
+    color: #E58AA7;
+    font-size: 30px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

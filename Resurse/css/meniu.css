@@ -1,0 +1,315 @@
+.meniu .meniu-principal > li .submeniu li a, .meniu .meniu-principal > li > a {
+  display: block;
+  color: var(--culoare-text);
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.meniu {
+  background-color: var(--culoare-background);
+  border-bottom: 2px solid var(--culoare-border);
+}
+.meniu .meniu-toggle {
+  display: none;
+}
+.meniu .buton-hamburger {
+  display: none;
+  cursor: pointer;
+  color: var(--culoare-text);
+  font-size: 1.8rem;
+  padding: 10px 15px;
+}
+.meniu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.meniu .meniu-principal {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.meniu .meniu-principal > li {
+  position: relative;
+}
+.meniu .meniu-principal > li > a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+.meniu .meniu-principal > li > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--culoare-highlight);
+  opacity: 0.7;
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+.meniu .meniu-principal > li > a:hover::before {
+  transform: scale(1);
+}
+.meniu .meniu-principal > li > a i {
+  margin-right: 7px;
+}
+.meniu .meniu-principal > li .submeniu {
+  display: block;
+  position: absolute;
+  top: 100%;
+  margin-top: 0;
+  left: 0;
+  min-width: 200px;
+  background-color: var(--culoare-background);
+  border: 1px solid var(--culoare-border);
+  z-index: 100;
+  transform: scale(0);
+  transform-origin: top left;
+  transition: transform 0.3s ease;
+}
+.meniu .meniu-principal > li .submeniu li a {
+  padding: 10px 15px;
+}
+.meniu .meniu-principal > li .submeniu li a:hover {
+  background-color: var(--culoare-highlight);
+  color: var(--culoare-text);
+  text-shadow: 0 0 2px var(--culoare-text), 0 0 4px var(--culoare-secundara), 1px 1px 2px var(--culoare-text);
+}
+.meniu .meniu-principal > li:hover > .submeniu {
+  transform: scale(1);
+}
+
+.meniu .submeniu-toggle,
+.meniu .buton-submeniu {
+  display: none;
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .meniu .meniu-principal > li > a {
+    text-align: center;
+  }
+  .meniu .meniu-principal > li > a span {
+    display: none;
+  }
+  .meniu .meniu-principal > li > a i {
+    font-size: 24px;
+    margin-right: 0;
+  }
+}
+@media (max-width: 600px) {
+  .meniu .meniu-toggle {
+    display: none;
+  }
+  .meniu .buton-hamburger {
+    display: block;
+    position: relative;
+    z-index: 2000;
+    cursor: pointer;
+    font-size: 28px;
+  }
+  .meniu .meniu-principal {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100vw;
+    height: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px 20vw;
+    background-color: var(--culoare-background);
+    border: none;
+    z-index: 1500;
+    clip-path: polygon(0 0, 0 0, 0 50%, 0 50%, 0 100%, 0 100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .meniu .meniu-principal > li {
+    opacity: 0;
+  }
+  .meniu .meniu-toggle:checked ~ .meniu-principal {
+    visibility: visible;
+    pointer-events: auto;
+    animation: deschidere-sageata 1s ease-in-out forwards;
+  }
+  .meniu .meniu-toggle:checked ~ .meniu-principal > li {
+    animation: aparitie-optiuni 1s ease-in-out forwards;
+  }
+  .meniu .meniu-principal > li {
+    position: relative;
+    text-align: center;
+  }
+  .meniu .meniu-principal > li > a {
+    text-align: center;
+    padding: 10px 15px;
+  }
+  .meniu .meniu-principal > li > a i {
+    font-size: 24px;
+    margin-right: 0;
+  }
+  .meniu .meniu-principal > li > .link-desktop {
+    display: none;
+  }
+  .meniu .buton-submeniu {
+    display: block;
+    cursor: pointer;
+    padding: 10px 15px;
+    color: var(--culoare-text);
+  }
+  .meniu .buton-submeniu i {
+    font-size: 24px;
+  }
+  .meniu .submeniu-toggle {
+    display: none;
+  }
+  .meniu .meniu-principal > li > .submeniu {
+    display: none;
+    position: static;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    transform: none;
+    text-align: center;
+  }
+  .meniu .meniu-principal > li:has(.submeniu-toggle:checked) > .submeniu {
+    display: block !important;
+    animation: deschidere-submeniu 0.4s ease-out forwards;
+  }
+  .meniu .meniu-principal > li > .submeniu a {
+    padding: 8px 20px;
+  }
+}
+@keyframes deschidere-sageata {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 50%, 0 50%, 0 100%, 0 100%);
+  }
+  50% {
+    clip-path: polygon(0 0, 45% 0, 65% 50%, 65% 50%, 45% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 80% 0, 100% 50%, 100% 50%, 80% 100%, 0 100%);
+  }
+}
+@keyframes aparitie-optiuni {
+  0%, 50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes deschidere-submeniu {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+@page :left {
+  margin-left: 2cm;
+  margin-right: 2cm;
+}
+@page :right {
+  margin-left: 2cm;
+  margin-right: 2px;
+}
+@media print {
+  footer .banner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    border: 4px double black;
+    padding: 6px;
+    text-align: center;
+    font-size: 10pt;
+  }
+  img,
+  picture,
+  video,
+  iframe,
+  figure,
+  figcaption {
+    display: none;
+  }
+  #link-top {
+    display: none;
+  }
+  main {
+    display: block;
+  }
+  a,
+  a:visited {
+    color: block;
+    text-decoration: none;
+  }
+  a[href]::after {
+    content: none;
+  }
+  h1 {
+    text-align: center;
+  }
+  nav .buton-hamburger,
+  nav .buton-submeniu,
+  nav .meniu-toggle,
+  nav .submeniu-toggle {
+    display: none;
+  }
+  nav .meniu-principal {
+    display: block;
+    list-style: disc;
+    padding-left: 25px;
+  }
+  nav .submeniu {
+    display: block !important;
+    position: static;
+    list-style: circle;
+    padding-left: 25px;
+    transform: none;
+    min-width: 0;
+    background: transparent;
+    border: none;
+  }
+  nav .link-desktop {
+    display: inline;
+  }
+  nav {
+    break-after: page;
+    page-break-after: always;
+  }
+  footer {
+    break-before: page;
+    page-break-before: always;
+  }
+  body::after {
+    content: "Tudoroiu\aGeorgiana-Vanessa";
+    white-space: pre;
+    text-align: center;
+    position: fixed;
+    top: 45%;
+    left: 20%;
+    width: 60%;
+    height: 10%;
+    color: rgba(0, 0, 0, 0.3);
+    font-size: 36pt;
+    font-weight: bold;
+    z-index: 9999;
+    pointer-events: none;
+  }
+}
+
+/*# sourceMappingURL=meniu.css.map */
