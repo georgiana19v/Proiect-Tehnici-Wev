@@ -24,9 +24,9 @@ console.log(
 // Servirea fișierelor statice
 app.use('/Resurse', express.static(caleResurse));
 
-// Pagina principală (temporar)
-app.get('/', (req, res) => {
-    res.send('Bine ai venit pe My Little World!');
+// Pagina principală
+app.get(['/', '/index', '/home'], (req, res) => {
+    res.render('pagini/index');
 });
 
 // Pornirea serverului
