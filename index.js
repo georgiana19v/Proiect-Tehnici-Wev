@@ -2,8 +2,34 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
-const erori = require('./erori.json');
-const caleImaginiErori = erori.cale_baza;
+const obGlobal = {
+    obErori: null
+};
+function initErori() {
+
+    obGlobal.obErori = JSON.parse(
+        fs.readFileSync(
+            path.join(__dirname, 'erori.json'),
+            'utf8'
+        )
+    );
+
+    const caleBaza = path.join(
+        __dirname,
+        obGlobal.obErori.cale_baza
+    );
+
+    // Imaginea pentru eroarea implicită
+    obGlobal.obErori.eroare_default.imagine = path.join(
+        caleBaza,
+        obGlobal.obErori.eroare_default.imagine
+    );
+
+    // Imaginile pentru erorile definite
+    obGlobal.obErori.info_erori.forEach(eroare => {
+        eroare.imagine = path.join(caleBaza, eroare.imagine);
+    });
+}
 
 const app = express();
 const PORT = 8080;
@@ -45,32 +71,41 @@ app.get('/*splat', (req, res) => {
     res.render(`pagini/${pagina}`, function(eroare, rezultatRandare) {
 
         if (eroare) {
-            let infoEroare;
+    let infoEroare;
 
-            if (eroare.message.startsWith('Failed to lookup view')) {
-                infoEroare = erori.info_erori.find(
-                    e => e.identificator === 404
-                );
-            } else {
-                infoEroare = erori.eroare_default;
-            }
+    if (eroare.message.startsWith('Failed to lookup view')) {
+        infoEroare = obGlobal.obErori.info_erori.find(
+            e => e.identificator === 404
+        );
+    } else {
+        infoEroare = obGlobal.obErori.eroare_default;
+    }
 
-            if (infoEroare.status) {
-                res.status(infoEroare.identificator);
-            }
+    if (infoEroare.status) {
+        res.status(infoEroare.identificator);
+    }
 
-            res.render('pagini/eroare', {
-                titlu: infoEroare.titlu,
-                text: infoEroare.text,
-                imagine: caleImaginiErori + infoEroare.imagine
-            });
+    const imagineUrl = '/' + path.relative(
+        __dirname,
+        infoEroare.imagine
+    ).split(path.sep).join('/');
 
-        } else {
-            res.send(rezultatRandare);
-        }
+    res.render('pagini/eroare', {
+        titlu: infoEroare.titlu,
+        text: infoEroare.text,
+        imagine: imagineUrl
+    });
+
+} else {
+    res.send(rezultatRandare);
+}
 
     });
 });
+
+
+initErori();
+
 // Pornirea serverului
 app.listen(PORT, () => {
     console.log(`Serverul a pornit pe portul ${PORT}`);
