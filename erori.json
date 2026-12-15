@@ -1,0 +1,32 @@
+
+{
+    "cale_baza": "/Resurse/imagini/erori/",
+    "eroare_default": {
+        "titlu": "A apărut o eroare!",
+        "text": "Ne pare rău, a apărut o problemă la încărcarea paginii.",
+        "imagine": "eroare-generala.png"
+    },
+    "info_erori": [
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "Pagina nu a fost găsită",
+            "text": "Pagina pe care o cauți nu există sau a fost mutată.",
+            "imagine": "eroare-404.png"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "Acces interzis",
+            "text": "Nu ai permisiunea de a accesa această pagină.",
+            "imagine": "eroare-403.png"
+        },
+        {
+            "identificator": 500,
+            "status": true,
+            "titlu": "Eroare internă a serverului",
+            "text": "A apărut o problemă neașteptată pe server.",
+            "imagine": "eroare-500.png"
+        }
+    ]
+}
