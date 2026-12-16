@@ -140,7 +140,12 @@ app.get(['/', '/index', '/home'], (req, res) => {
     });
 
 });
-
+//favicon
+app.get('/favicon.ico', (req, res) => {
+    res.sendFile(
+        path.join(__dirname, 'Resurse', 'ico', 'favicon', 'favicon.ico')
+    );
+});
 
 // Rută generică pentru celelalte pagini
 app.get('/*splat', (req, res) => {
