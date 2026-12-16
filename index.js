@@ -75,7 +75,16 @@ const PORT = 8080;
 
 // Configurare EJS
 app.set('view engine', 'ejs');
+// Blocarea accesării directe a fișierelor EJS
+app.use((req, res, next) => {
 
+    if (path.extname(req.path).toLowerCase() === '.ejs') {
+        afisareEroare(res, 400);
+    } else {
+        next();
+    }
+
+});
 
 // Verificarea folderului Resurse
 const caleResurse = path.join(__dirname, 'Resurse');

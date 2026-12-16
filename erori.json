@@ -22,6 +22,13 @@
             "imagine": "eroare-403.png"
         },
         {
+             "identificator": 400,
+             "status": true,
+             "titlu": "Cerere invalidă",
+             "text": "Cererea nu poate fi procesată. Accesarea directă a fișierelor EJS nu este permisă.",
+             "imagine": "eroare-400.png"
+        },
+        {
             "identificator": 500,
             "status": true,
             "titlu": "Eroare internă a serverului",
