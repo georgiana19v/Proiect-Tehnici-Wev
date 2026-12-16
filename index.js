@@ -2,7 +2,21 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
+// Crearea folderelor necesare proiectului
+const vect_foldere = ["temp", "logs", "backup", "fisiere_uploadate"];
 
+vect_foldere.forEach(folder => {
+
+    const caleFolder = path.join(__dirname, folder);
+
+    if (!fs.existsSync(caleFolder)) {
+        fs.mkdirSync(caleFolder);
+        console.log(`Folderul ${folder} a fost creat.`);
+    } else {
+        console.log(`Folderul ${folder} există deja.`);
+    }
+
+});
 const obGlobal = {
     obErori: null
 };
