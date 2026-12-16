@@ -30,6 +30,38 @@ function initErori() {
         eroare.imagine = path.join(caleBaza, eroare.imagine);
     });
 }
+function afisareEroare(res, identificator, titlu, text, imagine) {
+
+    let infoEroare;
+
+    if (identificator != null) {
+        infoEroare = obGlobal.obErori.info_erori.find(
+            e => e.identificator === identificator
+        );
+    }
+
+    if (!infoEroare) {
+        infoEroare = obGlobal.obErori.eroare_default;
+    }
+
+    const titluFinal = titlu ?? infoEroare.titlu;
+    const textFinal = text ?? infoEroare.text;
+    const imagineFinal = imagine ?? infoEroare.imagine;
+
+    if (infoEroare.status) {
+        res.status(infoEroare.identificator);
+    }
+
+    const imagineUrl = path.isAbsolute(imagineFinal)
+    ? '/' + path.relative(__dirname, imagineFinal).split(path.sep).join('/')
+    : imagineFinal;
+
+    res.render('pagini/eroare', {
+        titlu: titluFinal,
+        text: textFinal,
+        imagine: imagineUrl
+    });
+}
 
 const app = express();
 const PORT = 8080;
@@ -64,6 +96,14 @@ app.get(['/', '/index', '/home'], (req, res) => {
 
     //res.render(`pagini/${pagina}`);
 //});
+app.get('/test-eroare', (req, res) => {
+    afisareEroare(
+        res,
+        404,
+        'Titlu personalizat',
+        'Acesta este un mesaj de test pentru funcția afisareEroare().'
+    );
+});
 // Rută generică pentru celelalte pagini
 app.get('/*splat', (req, res) => {
     const pagina = req.params.splat.join('/');
@@ -71,38 +111,19 @@ app.get('/*splat', (req, res) => {
     res.render(`pagini/${pagina}`, function(eroare, rezultatRandare) {
 
         if (eroare) {
-    let infoEroare;
 
-    if (eroare.message.startsWith('Failed to lookup view')) {
-        infoEroare = obGlobal.obErori.info_erori.find(
-            e => e.identificator === 404
-        );
-    } else {
-        infoEroare = obGlobal.obErori.eroare_default;
-    }
+            if (eroare.message.startsWith('Failed to lookup view')) {
+                afisareEroare(res, 404);
+            } else {
+                afisareEroare(res);
+            }
 
-    if (infoEroare.status) {
-        res.status(infoEroare.identificator);
-    }
-
-    const imagineUrl = '/' + path.relative(
-        __dirname,
-        infoEroare.imagine
-    ).split(path.sep).join('/');
-
-    res.render('pagini/eroare', {
-        titlu: infoEroare.titlu,
-        text: infoEroare.text,
-        imagine: imagineUrl
-    });
-
-} else {
-    res.send(rezultatRandare);
-}
+        } else {
+            res.send(rezultatRandare);
+        }
 
     });
 });
-
 
 initErori();
 
