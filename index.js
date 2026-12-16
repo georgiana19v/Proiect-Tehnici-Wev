@@ -2,9 +2,12 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
+
 const obGlobal = {
     obErori: null
 };
+
+// Inițializarea informațiilor despre erori
 function initErori() {
 
     obGlobal.obErori = JSON.parse(
@@ -30,6 +33,9 @@ function initErori() {
         eroare.imagine = path.join(caleBaza, eroare.imagine);
     });
 }
+
+
+// Afișarea paginilor de eroare
 function afisareEroare(res, identificator, titlu, text, imagine) {
 
     let infoEroare;
@@ -53,8 +59,8 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
     }
 
     const imagineUrl = path.isAbsolute(imagineFinal)
-    ? '/' + path.relative(__dirname, imagineFinal).split(path.sep).join('/')
-    : imagineFinal;
+        ? '/' + path.relative(__dirname, imagineFinal).split(path.sep).join('/')
+        : imagineFinal;
 
     res.render('pagini/eroare', {
         titlu: titluFinal,
@@ -63,11 +69,13 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
     });
 }
 
+
 const app = express();
 const PORT = 8080;
 
 // Configurare EJS
 app.set('view engine', 'ejs');
+
 
 // Verificarea folderului Resurse
 const caleResurse = path.join(__dirname, 'Resurse');
@@ -81,26 +89,53 @@ console.log(
     )
 );
 
+
+// Verificarea accesului la directoarele din Resurse
+app.use('/Resurse', (req, res, next) => {
+
+    const caleSolicitata = path.resolve(
+        caleResurse,
+        '.' + req.path
+    );
+
+    // Verificăm dacă solicitarea rămâne în folderul Resurse
+    if (
+        caleSolicitata !== caleResurse &&
+        !caleSolicitata.startsWith(caleResurse + path.sep)
+    ) {
+        return next();
+    }
+
+    fs.stat(caleSolicitata, (eroare, statistici) => {
+
+        if (!eroare && statistici.isDirectory()) {
+            afisareEroare(res, 403);
+        } else {
+            next();
+        }
+
+    });
+
+});
+
+
 // Servirea fișierelor statice
 app.use('/Resurse', express.static(caleResurse));
 
+
 // Pagina principală
 app.get(['/', '/index', '/home'], (req, res) => {
+
     res.render('pagini/index', {
         ip: req.ip
     });
+
 });
 
 
 // Rută generică pentru celelalte pagini
-//app.get('/*splat', (req, res) => {
-   // const pagina = req.params.splat.join('/');
-
-    //res.render(`pagini/${pagina}`);
-//});
-
-// Rută generică pentru celelalte pagini
 app.get('/*splat', (req, res) => {
+
     const pagina = req.params.splat.join('/');
 
     res.render(`pagini/${pagina}`, function(eroare, rezultatRandare) {
@@ -118,14 +153,21 @@ app.get('/*splat', (req, res) => {
         }
 
     });
+
 });
 
+
+// Inițializarea erorilor
 initErori();
+
 
 // Pornirea serverului
 app.listen(PORT, () => {
+
     console.log(`Serverul a pornit pe portul ${PORT}`);
     console.log(`Directorul proiectului: ${__dirname}`);
     console.log(`Fisierul curent: ${__filename}`);
     console.log(`Directorul de lucru: ${process.cwd()}`);
+
 });
+
