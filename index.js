@@ -86,7 +86,9 @@ app.use('/Resurse', express.static(caleResurse));
 
 // Pagina principală
 app.get(['/', '/index', '/home'], (req, res) => {
-    res.render('pagini/index');
+    res.render('pagini/index', {
+        ip: req.ip
+    });
 });
 
 
@@ -96,14 +98,7 @@ app.get(['/', '/index', '/home'], (req, res) => {
 
     //res.render(`pagini/${pagina}`);
 //});
-app.get('/test-eroare', (req, res) => {
-    afisareEroare(
-        res,
-        404,
-        'Titlu personalizat',
-        'Acesta este un mesaj de test pentru funcția afisareEroare().'
-    );
-});
+
 // Rută generică pentru celelalte pagini
 app.get('/*splat', (req, res) => {
     const pagina = req.params.splat.join('/');
